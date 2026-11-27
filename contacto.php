@@ -43,5 +43,34 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <p><a href="index.php">Volver al inicio</a></p>
         </section>
     </main>
+    <form>
+        <label for="usuario-nombre">Coloca tu nombre de usuario:</label><br>
+        <input type="text" id="usuario-nombre" name="usuario-nombre"><br>
+        <label for="contraseña-usuario">Coloca tu contraseña:</label><br>
+        <input type="text" id="contraseña-usuario" name="contraseña-usuario">
+        <input type="submit" value="Submit">
+    </form>
+
+    <p>En algun momento haz vivido bullying:</p>
+
+    <form>
+        <input type="radio" id="Resp-SI" name="respuesta" value="SI">
+        <label for="SI">SI</label><br>
+        <input type="radio" id="Resp-No" name="respuesta" value="NO">
+        <label for="Resp-No">NO</label><br>
+        <input type="radio" id="Resp-no-seguro" name="respuesta" value="No lo se">
+        <label for="Resp-no-seguro">No lo se</label>
+    </form>
+    
+    <p>Por quien haz recibido bullying :</p>
+
+    <form>
+        <input type="checkbox" id="opc-1" name="opc-1" value="Familiar">
+        <label for="opc-1"> un Familiar</label><br>
+        <input type="checkbox" id="opc-2" name="opc-2" value="Amigo">
+        <label for="opc-2"> un "AMIGO"</label><br>
+        <input type="checkbox" id="opc-3" name="opc-3" value="Desconocido">
+        <label for="opc-3"> un Desconocido</label>
+        </form>
 </body>
 </html>
