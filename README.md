@@ -99,7 +99,7 @@ prevencion_bullying/BulligFree
 1. **Clonar Repositorio:**
    ```bash
    cd C:/xampp/htdocs/
-   git clone [URL-DE-TU-REPOSITORIO]
+   git clone [http://alvizo-alan-software.infinityfreeapp.com]
    ```
 2. **Iniciar Servidores en XAMPP Control Panel:** Iniciar Apache y MySQL.
 3. **Importar Base de Datos:**
@@ -121,7 +121,7 @@ prevencion_bullying/BulligFree
 El proyecto tiene una versión publicada mediante InfinityFree:
 
 **Sitio web:**  
-( codigo de )
+( codigo de sitio web: http://alvizo-alan-software.infinityfreeapp.com)
 ### Proceso general de despliegue
 
 1. Crear la base de datos remota correspondiente al proyecto.
@@ -223,7 +223,7 @@ Se deben comprobar los principales componentes del sitio:
 
 ## 🔄 9. Flujo de Trabajo con Git y GitHub
 
-(CODIGO DE https://github.com)
+(CODIGO DE GIT: https://github.com/AlanAlvizoRivera-alumno29/prevencion-bullying-web-)
 
 ```bash
 git status
@@ -249,4 +249,5 @@ InfinityFree también fue de gran ayuda en la página web ya que pudimos transfe
 - **Repositorio GitHub:** `https://github.com/AlanAlvizoRivera-alumno29/prevencion-bullying-web-`
 - **Sitio web publicado:** `http://alvizo-alan-software.infinityfreeapp.com`
 - **Sitio local:** `http://localhost/prevencion_bullying/`
+
 
