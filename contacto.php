@@ -3,15 +3,16 @@ require_once "db.php";
 $confirmacion = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $mensaje = trim($_POST["mensaje"] ?? "");
+    $mensajeRaw = filter_input(INPUT_POST, "mensaje", FILTER_UNSAFE_RAW);
+    $mensaje = trim((string) ($mensajeRaw ?? ""));
 
     if ($mensaje !== "" && mb_strlen($mensaje) <= 500) {
         $sql = "INSERT INTO mensajes (mensaje) VALUES (:mensaje)";
         $stmt = $pdo->prepare($sql);
-        $stmt->execute(["mensaje" => $mensaje]);
-        $confirmacion = "Gracias. Tu mensaje de convivencia se guardó.";
+        $stmt->execute([":mensaje" => $mensaje]);
+        $confirmacion = "Gracias. Tu mensaje se ha guardado anónimamente.";
     } else {
-        $confirmacion = "Escribe un mensaje de hasta 500 caracteres.";
+        $confirmacion = "Escribe un mensaje válido de hasta 500 caracteres.";
     }
 }
 ?>
@@ -20,57 +21,58 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mensaje de convivencia</title>
+    <title>BullyingFree - Desahógate</title>
     <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="contacto.css">
 </head>
 <body>
-    <header><h1>Mensaje de convivencia</h1></header>
-    <main>
-        <section>
-            <p>Escribe una idea general para promover el respeto. No incluyas nombres
-            ni información privada ni describas casos reales.</p>
+<div class="layout-app">
+    <aside class="menu-lateral">
+        <div class="marca-sidebar">
+            <img src="imagen3.webp" alt="Logo BullyingFree">
+            <span>BullyingFree</span>
+        </div>
+        <a href="index.php" class="boton-menu">Inicio</a>
+        <a href="tiposbullying.html" class="boton-menu">Tipos de bullying</a>
+        <a href="encuesta.php" class="boton-menu">Encuesta / Formulario</a>
+        <a href="testimoniobullying.html" class="boton-menu">Testimonio real</a>
+        <a href="informacion.html" class="boton-menu">Información general</a>
+        <a href="contacto.php" class="boton-menu activo">Tu lugar seguro !!</a>
+    </aside>
 
-            <?php if ($confirmacion !== ""): ?>
-                <p><?= htmlspecialchars($confirmacion, ENT_QUOTES, "UTF-8") ?></p>
-            <?php endif; ?>
+    <div class="contenido-derecha">
+        <header class="encabezado">
+            <div>
+                <h1>Desahógate</h1>
+                <p>Envía un mensaje anónimo y expresa lo que sientes o necesitas compartir.</p>
+            </div>
+        </header>
 
-            <form method="post">
-                <label for="mensaje">Tu mensaje (máximo 500 caracteres):</label><br>
-                <textarea id="mensaje" name="mensaje" maxlength="500"
-                    rows="5" required></textarea><br><br>
-                <button type="submit">Guardar mensaje</button>
-            </form>
-            <p><a href="index.php">Volver al inicio</a></p>
-        </section>
-    </main>
-    <form>
-        <label for="usuario-nombre">Coloca tu nombre de usuario:</label><br>
-        <input type="text" id="usuario-nombre" name="usuario-nombre"><br>
-        <label for="contraseña-usuario">Coloca tu contraseña:</label><br>
-        <input type="text" id="contraseña-usuario" name="contraseña-usuario">
-        <input type="submit" value="Submit">
-    </form>
+        <main>
+            <section class="tarjeta">
+                <h2>Desahógate de forma anónima</h2>
+                <p>Tu mensaje es anónimo. Procura no escribir tu nombre completo ni datos personales que puedan identificarte.</p>
 
-    <p>En algun momento haz vivido bullying:</p>
+                <?php if ($confirmacion !== ""): ?>
+                    <p><strong><?= htmlspecialchars($confirmacion, ENT_QUOTES, "UTF-8") ?></strong></p>
+                <?php endif; ?>
 
-    <form>
-        <input type="radio" id="Resp-SI" name="respuesta" value="SI">
-        <label for="SI">SI</label><br>
-        <input type="radio" id="Resp-No" name="respuesta" value="NO">
-        <label for="Resp-No">NO</label><br>
-        <input type="radio" id="Resp-no-seguro" name="respuesta" value="No lo se">
-        <label for="Resp-no-seguro">No lo se</label>
-    </form>
-    
-    <p>Por quien haz recibido bullying :</p>
+                <form method="post">
+                    <div class="grupo-campo">
+                        <label for="mensaje">Desahógate aquí (máximo 500 caracteres):</label>
+                        <textarea id="mensaje" name="mensaje" class="textarea-desahogate" maxlength="500" rows="5" placeholder="Escribe aquí lo que quieres desahogar..." required></textarea>
+                    </div>
+                    <button type="submit" class="boton-enviar">Enviar mensaje anónimo</button>
+                </form>
+            </section>
+        </main>
 
-    <form>
-        <input type="checkbox" id="opc-1" name="opc-1" value="Familiar">
-        <label for="opc-1"> un Familiar</label><br>
-        <input type="checkbox" id="opc-2" name="opc-2" value="Amigo">
-        <label for="opc-2"> un "AMIGO"</label><br>
-        <input type="checkbox" id="opc-3" name="opc-3" value="Desconocido">
-        <label for="opc-3"> un Desconocido</label>
-        </form>
+        <footer>
+            <p>Proyecto escolar de prevención y convivencia - CBTis 49.</p>
+            <p>Juntos podemos construir una escuela libre de bullying.</p>
+        </footer>
+    </div>
+</div>
+<script src="contacto.js"></script>
 </body>
 </html>
